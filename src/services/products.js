@@ -1,4 +1,5 @@
 import { supabase, productTable } from './supabaseClient';
+import {backendRequest, backendUrl} from './backendApi';
 
 const parsePrice = (value) => {
   if (typeof value === 'number') return value;
@@ -22,12 +23,16 @@ export function mapProduct(row) {
     description: row.description ?? row.descripcion ?? '',
     tracks: Array.isArray(row.tracks) ? row.tracks : [],
     featured: row.featured ?? row.destacado ?? false,
-    isNew: row.is_new ?? row.nuevo ?? false,
-    isOffer: row.is_offer ?? row.oferta ?? false
+    isNew: row.is_new ?? row.isNew ?? row.nuevo ?? false,
+    isOffer: row.is_offer ?? row.isOffer ?? row.oferta ?? false
   };
 }
 
 export async function fetchProducts() {
+  if (backendUrl) {
+    const rows = await backendRequest('/api/products');
+    return rows.map(mapProduct);
+  }
   if (!supabase || !productTable) return null; // Sin conexión configurada.
   const {data, error} = await supabase.from(productTable).select('*');
   if (error) throw error;

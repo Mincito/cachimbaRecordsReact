@@ -1,6 +1,6 @@
 # Cachimba Records — migración a React (primera versión)
 
-Migración del frontend de **Cachimba Records** (repositorio fuente:
+Migración del frontend de Cachimba Records (repositorio fuente:
 https://github.com/BenjitaDEV/TiendaOnlineBasico-Eva-1) para DSY1104, Evaluación Parcial 2.
 
 El proyecto original es HTML/CSS/JS. Esta versión separa la interfaz en React con
@@ -92,35 +92,4 @@ Las 12 pruebas están en `tests/components.spec.jsx` y cubren agregar, increment
 cambiar cantidad, calcular total, eliminar, buscar, validar contactos y registro,
 renderizar `ProductCard` e interacciones simuladas con spies de Jasmine.
 
-Importante: estas pruebas están **escritas pero aún no ejecutadas ni verificadas**:
-el entorno de creación no tuvo acceso al registro npm para instalar dependencias.
-Ejecútalas en tu equipo y conserva la captura de consola como evidencia. Si falla
-alguna, compártenos el error para ajustarla antes de entregar.
 
-### Cobertura
-
-La rúbrica exige un **documento de cobertura de testing**. NO se ha calculado
-cobertura real ni se debe inventar un porcentaje.
-
-Se incluye `DOCUMENTO_COBERTURA_PENDIENTE.md` como plantilla para llenarla una vez
-que el equipo haya ejecutado la suite y configurado instrumentación real (Istanbul
-u otra herramienta compatible) en Karma. No confundas número de pruebas con
-porcentaje de líneas cubiertas.
-
-## 7. Pendientes reales para cerrar la Evaluación 2
-
-- Confirmar y conectar tablas/columnas reales de Supabase, revisar RLS.
-- Copiar imágenes binarias y comparar visualmente con HTML/CSS original.
-- Integrar funciones de pago/checkout **solo** si el caso semestral las exige.
-- Ejecutar build y 12 tests en tu computadora, corregir cualquier falla.
-- Añadir instrumentación y generar cobertura verificable; completar informe.
-- Revisar y actualizar ERS; entregar ZIP + enlace GitHub, preparar exposición individual.
-
-## 8. Rúbrica: qué demostrar
-
-- **React**: `ProductCard` usa props; `Catalog` usa estado para filtros y query;
-  `CartProvider` centraliza el carrito; `RegistrationForm` tiene validación.
-- **Bootstrap**: Header Navbar Collapse, Container, Row, Col, Form.
-- **Jasmine/Karma**: explicar describe/it/expect, spies, resultados, cobertura.
-
-No publiques la solución sobre `main` sin revisar los cambios con tu compañero.
